@@ -67,7 +67,7 @@ jobs:
           awk -v h="## [$VERSION]" 'index($0, h) == 1 {f = 1; next} f && /^## \[/ {exit} f' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
           # shellcheck disable=SC2016 # the backticks are a literal Markdown code fence
           printf '\n```sh\ngo get %s@v%s\ngo install %s/cmd/honk@v%s\n```\n' "$MODULE" "$VERSION" "$MODULE" "$VERSION" >> "$RUNNER_TEMP/notes.md"
-      - uses: goreleaser/goreleaser-action@v7
+      - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
           version: '~> v2'
           args: release --clean --release-notes ${{ runner.temp }}/notes.md
